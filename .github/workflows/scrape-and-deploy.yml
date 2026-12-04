@@ -1,0 +1,52 @@
+name: Ankara Sağlık Tesisleri Bot
+
+on:
+  schedule:
+    # Her gün Türkiye saati ile 04:00'te (UTC 01:00) otomatik çalışır
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      geocode:
+        description: "Eksik konumları Nominatim ile tamamla"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Bağımlılıkları yükle
+        run: npm ci
+
+      - name: Ankara İSM Botunu çalıştır
+        run: |
+          if [ "${{ github.event.inputs.geocode }}" = "false" ]; then
+            npm run scrape
+          else
+            npm run scrape:geocode
+          fi
+
+      - name: Değişiklikleri GitHub'a kaydet (Vercel otomatik deploy eder)
+        run: |
+          git config user.name "antikor-saglik-bot"
+          git config user.email "bot@antikor-saglik-06.local"
+          git add public/data/
+          if git diff --staged --quiet; then
+            echo "Veride değişiklik yok."
+          else
+            git commit -m "chore(data): Ankara sağlık tesisleri otomatik güncellendi [skip ci]"
+            git push
+          fi
