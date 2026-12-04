@@ -3,7 +3,7 @@ import { getAllFacilities } from "@/lib/facilities";
 
 export async function GET(
   _request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   const { id } = await context.params;
   const facilities = getAllFacilities();
@@ -12,7 +12,7 @@ export async function GET(
   if (!found) {
     return NextResponse.json(
       { error: "Tesis bulunamadı", id },
-      { status: 404 }
+      { status: 404 },
     );
   }
 

@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { CategorySummary, HealthFacility, ScrapeMeta } from "@/types/facility";
+import type {
+  CategorySummary,
+  HealthFacility,
+  ScrapeMeta,
+} from "@/types/facility";
 
 const DATA_DIR = path.join(process.cwd(), "public", "data");
 
@@ -51,7 +55,7 @@ export function haversineKm(
   lat1: number,
   lng1: number,
   lat2: number,
-  lng2: number
+  lng2: number,
 ): number {
   const R = 6371;
   const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -60,5 +64,7 @@ export function haversineKm(
   const a =
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2));
+  return Number(
+    (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2),
+  );
 }

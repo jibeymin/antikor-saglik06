@@ -24,39 +24,43 @@ export async function GET(request: NextRequest) {
   const all = getAllFacilities();
   const meta = getScrapeMeta();
 
-  let filtered: Array<HealthFacility & { distanceKm?: number }> = all.filter((item) => {
-    if (kategori && kategori !== "tumu") {
-      const catMatch =
-        normalizeTurkish(item.category).includes(kategori) ||
-        normalizeTurkish(item.categoryId) === kategori;
-      if (!catMatch) return false;
-    }
+  let filtered: Array<HealthFacility & { distanceKm?: number }> = all.filter(
+    (item) => {
+      if (kategori && kategori !== "tumu") {
+        const catMatch =
+          normalizeTurkish(item.category).includes(kategori) ||
+          normalizeTurkish(item.categoryId) === kategori;
+        if (!catMatch) return false;
+      }
 
-    if (ilce && ilce !== "tumu") {
-      if (!item.district || normalizeTurkish(item.district) !== ilce) return false;
-    }
+      if (ilce && ilce !== "tumu") {
+        if (!item.district || normalizeTurkish(item.district) !== ilce)
+          return false;
+      }
 
-    if (hasLocation && (!item.location.lat || !item.location.lng)) return false;
-    if (hasImage && item.images.length === 0) return false;
+      if (hasLocation && (!item.location.lat || !item.location.lng))
+        return false;
+      if (hasImage && item.images.length === 0) return false;
 
-    if (q) {
-      const haystack = normalizeTurkish(
-        [
-          item.name,
-          item.category,
-          item.district,
-          item.address,
-          ...item.specializedServices,
-          ...item.subHospitals,
-        ]
-          .filter(Boolean)
-          .join(" ")
-      );
-      if (!haystack.includes(q)) return false;
-    }
+      if (q) {
+        const haystack = normalizeTurkish(
+          [
+            item.name,
+            item.category,
+            item.district,
+            item.address,
+            ...item.specializedServices,
+            ...item.subHospitals,
+          ]
+            .filter(Boolean)
+            .join(" "),
+        );
+        if (!haystack.includes(q)) return false;
+      }
 
-    return true;
-  });
+      return true;
+    },
+  );
 
   if (
     userLat !== null &&
@@ -73,7 +77,7 @@ export async function GET(request: NextRequest) {
               userLat,
               userLng,
               item.location.lat,
-              item.location.lng
+              item.location.lng,
             ),
           };
         }
