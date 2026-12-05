@@ -1,0 +1,93 @@
+[
+  {
+    "id": "69494",
+    "name": "Devlet Hastaneleri",
+    "slug": "devlet-hastaneleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-69494/devlet-hastaneleri.html",
+    "count": 23
+  },
+  {
+    "id": "69493",
+    "name": "Eğitim ve Araştırma Hastaneleri",
+    "slug": "egitim-ve-arastirma-hastaneleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-69493/egitim-ve-arastirma-hastaneleri.html",
+    "count": 11
+  },
+  {
+    "id": "69495",
+    "name": "Ağız ve Diş Sağlığı Hastaneleri ve Merkezleri",
+    "slug": "agiz-ve-dis-sagligi-hastaneleri-ve-merkezleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-69495/agiz-ve-dis-sagligi-hastaneleri-ve-merkezleri.html",
+    "count": 12
+  },
+  {
+    "id": "139738",
+    "name": "Entegre Devlet Hastanelerimiz",
+    "slug": "entegre-devlet-hastanelerimiz",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-139738/entegre-devlet-hastanelerimiz.html",
+    "count": 2
+  },
+  {
+    "id": "69496",
+    "name": "İlçe Sağlık Müdürlükleri",
+    "slug": "ilce-saglik-mudurlukleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-69496/ilce-saglik-mudurlukleri.html",
+    "count": 19
+  },
+  {
+    "id": "139739",
+    "name": "Toplum Sağlığı Merkezleri",
+    "slug": "toplum-sagligi-merkezleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-139739/toplum-sagligi-merkezleri.html",
+    "count": 9
+  },
+  {
+    "id": "121647",
+    "name": "Özel Yataklı Sağlık Tesisleri",
+    "slug": "ozel-yatakli-saglik-tesisleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-121647/ozel-yatakli-saglik-tesisleri.html",
+    "count": 41
+  },
+  {
+    "id": "227240",
+    "name": "Verem Savaş Dispanserleri",
+    "slug": "verem-savas-dispanserleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-227240/verem-savas-dispanserleri.html",
+    "count": 5
+  },
+  {
+    "id": "234193",
+    "name": "Ketemler",
+    "slug": "ketemler",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-234193/ketemler.html",
+    "count": 26
+  },
+  {
+    "id": "278119",
+    "name": "Sağlıklı Hayat Merkezleri",
+    "slug": "saglikli-hayat-merkezleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-278119/saglikli-hayat-merkezleri.html",
+    "count": 13
+  },
+  {
+    "id": "278313",
+    "name": "Göçmen Sağlığı Merkezleri",
+    "slug": "gocmen-sagligi-merkezleri",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-278313/gocmen-sagligi-merkezleri.html",
+    "count": 8
+  },
+  {
+    "id": "284898",
+    "name": "Deri ve Zührevi Hastalıkları Dispanseri ve Sıtma ile Mücadele Birimi",
+    "slug": "deri-ve-zuhrevi-hastaliklari-dispanseri-ve-sitma-ile-mucadele-birimi",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-284898/deri-ve-zuhrevi-hastaliklari-dispanseri-ve-sitma-ile-mucadele-birimi.html",
+    "count": 1
+  },
+  {
+    "id": "386192",
+    "name": "Statüsüz Birimler",
+    "slug": "statusuz-birimler",
+    "sourceUrl": "https://ankaraism.saglik.gov.tr/TR-386192/statusuz-birimler.html",
+    "count": 1
+  }
+]
