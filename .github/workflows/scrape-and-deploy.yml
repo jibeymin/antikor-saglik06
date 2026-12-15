@@ -39,6 +39,14 @@ jobs:
             npm run scrape:geocode
           fi
 
+      - name: Adıyaman İSM Botunu çalıştır
+        run: |
+          if [ "${{ github.event.inputs.geocode }}" = "false" ]; then
+            npm run scrape:adiyaman
+          else
+            npm run scrape:adiyaman:geocode
+          fi
+
       - name: Değişiklikleri GitHub'a kaydet (Vercel otomatik deploy eder)
         run: |
           git config user.name "antikor-saglik-bot"
@@ -47,6 +55,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "Veride değişiklik yok."
           else
-            git commit -m "chore(data): Ankara sağlık tesisleri otomatik güncellendi [skip ci]"
+            git commit -m "chore(data): Ankara ve Adıyaman sağlık tesisleri otomatik güncellendi [skip ci]"
             git push
           fi

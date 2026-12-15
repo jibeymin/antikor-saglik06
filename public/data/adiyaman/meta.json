@@ -1,0 +1,21 @@
+{
+  "province": "Adıyaman",
+  "provinceCode": "02",
+  "source": "https://adiyamanism.saglik.gov.tr/TR-55740/saglik-tesislerimiz.html",
+  "scrapedAt": "2026-12-15T22:21:11.978Z",
+  "totalFacilities": 122,
+  "totalCategories": 10,
+  "withImagesCount": 0,
+  "withLocationCount": 16,
+  "districts": [
+    "Besni",
+    "Çelikhan",
+    "Gerger",
+    "Gölbaşı",
+    "Kahta",
+    "Merkez",
+    "Samsat",
+    "Sincik",
+    "Tut"
+  ]
+}

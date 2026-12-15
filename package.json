@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "scrape": "node scripts/scrape-ankara-ism.mjs",
-    "scrape:geocode": "node scripts/scrape-ankara-ism.mjs --geocode"
+    "scrape:geocode": "node scripts/scrape-ankara-ism.mjs --geocode",
+    "scrape:adiyaman": "node scripts/scrape-adiyaman-ism.mjs",
+    "scrape:adiyaman:geocode": "node scripts/scrape-adiyaman-ism.mjs --geocode"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

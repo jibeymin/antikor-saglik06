@@ -1,13 +1,22 @@
-import { NextResponse } from "next/server";
-import { getAllFacilities } from "@/lib/facilities";
+import { NextRequest, NextResponse } from "next/server";
+import { getAllFacilities, resolveProvinceParam } from "@/lib/facilities";
 
 export async function GET(
-  _request: Request,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
   const { id } = await context.params;
-  const facilities = getAllFacilities();
-  const found = facilities.find((f) => f.id === id || f.slug === id);
+  const ilParam = request.nextUrl.searchParams.get("il") || request.nextUrl.searchParams.get("province");
+  const province = ilParam ? resolveProvinceParam(ilParam) : "ankara";
+
+  const facilities = getAllFacilities(province);
+  let found = facilities.find((f) => f.id === id || f.slug === id);
+
+  // Eğer il parametresi verilmediyse ve Ankara'da bulunamadıysa Adıyaman verisinde de ara
+  if (!found && !ilParam) {
+    const allProvinces = getAllFacilities("tumu");
+    found = allProvinces.find((f) => f.id === id || f.slug === id);
+  }
 
   if (!found) {
     return NextResponse.json(

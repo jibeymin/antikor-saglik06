@@ -1,0 +1,72 @@
+[
+  {
+    "id": "55770",
+    "name": "Hastaneler",
+    "slug": "hastaneler",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-55770/hastaneler.html",
+    "count": 10
+  },
+  {
+    "id": "55771",
+    "name": "İlçe Sağlık Müdürlükleri",
+    "slug": "ilce-saglik-mudurlukleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-55771/ilce-saglik-mudurlukleri.html",
+    "count": 3
+  },
+  {
+    "id": "55784",
+    "name": "Ağız ve Diş Sağlığı Merkezleri",
+    "slug": "agiz-ve-dis-sagligi-merkezleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-55784/agiz-ve-dis-sagligi-merkezleri.html",
+    "count": 2
+  },
+  {
+    "id": "55776",
+    "name": "Toplum Sağlığı Merkezleri",
+    "slug": "toplum-sagligi-merkezleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-55776/toplum-sagligi-merkezleri.html",
+    "count": 6
+  },
+  {
+    "id": "393721",
+    "name": "İl Ambulans Servisi Başhekimliği",
+    "slug": "il-ambulans-servisi-bashekimligi",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-393721/il-ambulans-servisi-bashekimligi.html",
+    "count": 1
+  },
+  {
+    "id": "396701",
+    "name": "Sağlıklı Hayat Merkezleri",
+    "slug": "saglikli-hayat-merkezleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-396701/saglikli-hayat-merkezleri.html",
+    "count": 4
+  },
+  {
+    "id": "98781",
+    "name": "Evde Sağlık Hizmetleri",
+    "slug": "evde-saglik-hizmetleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-98781/evde-saglik-hizmetleri.html",
+    "count": 1
+  },
+  {
+    "id": "395681",
+    "name": "Aile Sağlığı Merkezleri",
+    "slug": "aile-sagligi-merkezleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-395681/aile-sagligi-merkezleri.html",
+    "count": 92
+  },
+  {
+    "id": "314013",
+    "name": "Verem Savaş Dispanseri",
+    "slug": "verem-savas-dispanseri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-314013/verem-savas-dispanseri.html",
+    "count": 1
+  },
+  {
+    "id": "396708",
+    "name": "Göçmen Sağlığı Merkezleri",
+    "slug": "gocmen-sagligi-merkezleri",
+    "sourceUrl": "https://adiyamanism.saglik.gov.tr/TR-396708/gocmen-sagligi-merkezleri.html",
+    "count": 2
+  }
+]

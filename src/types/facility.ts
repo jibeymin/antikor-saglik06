@@ -29,6 +29,8 @@ export interface HealthFacility {
   slug: string;
   category: string;
   categoryId: string;
+  province?: string;
+  provinceCode?: string;
   district: string | null;
   address: string | null;
   phones: string[];
@@ -57,6 +59,8 @@ export interface CategorySummary {
 }
 
 export interface ScrapeMeta {
+  province?: string;
+  provinceCode?: string;
   source: string;
   scrapedAt: string;
   totalFacilities: number;
@@ -66,6 +70,19 @@ export interface ScrapeMeta {
   districts: string[];
 }
 
+export interface ProvinceSummary {
+  id: "ankara" | "adiyaman";
+  code: string;
+  name: string;
+  source: string;
+  totalFacilities: number;
+  totalCategories: number;
+  withImagesCount: number;
+  withLocationCount: number;
+  districts: string[];
+  scrapedAt: string;
+}
+
 export interface FacilityApiResponse {
   meta: {
     total: number;
@@ -73,6 +90,7 @@ export interface FacilityApiResponse {
     limit: number;
     totalPages: number;
     scrapedAt: string;
+    province?: string;
   };
   data: Array<HealthFacility & { distanceKm?: number }>;
 }

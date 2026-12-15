@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "ankaraism.saglik.gov.tr",
       },
+      {
+        protocol: "https",
+        hostname: "adiyamanism.saglik.gov.tr",
+      },
+      {
+        protocol: "https",
+        hostname: "dosyahastane.saglik.gov.tr",
+      },
     ],
   },
   async headers() {

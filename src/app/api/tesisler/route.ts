@@ -4,11 +4,13 @@ import {
   getScrapeMeta,
   haversineKm,
   normalizeTurkish,
+  resolveProvinceParam,
 } from "@/lib/facilities";
 import type { HealthFacility } from "@/types/facility";
 
 export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
+  const province = resolveProvinceParam(sp.get("il") || sp.get("province"));
   const q = normalizeTurkish(sp.get("q") || "");
   const kategori = normalizeTurkish(sp.get("kategori") || "");
   const ilce = normalizeTurkish(sp.get("ilce") || "");
@@ -21,8 +23,8 @@ export async function GET(request: NextRequest) {
   const page = Math.max(1, Number(sp.get("sayfa") || sp.get("page") || 1));
   const limit = Math.min(250, Math.max(1, Number(sp.get("limit") || 50)));
 
-  const all = getAllFacilities();
-  const meta = getScrapeMeta();
+  const all = getAllFacilities(province);
+  const meta = getScrapeMeta(province);
 
   let filtered: Array<HealthFacility & { distanceKm?: number }> = all.filter(
     (item) => {
@@ -47,6 +49,7 @@ export async function GET(request: NextRequest) {
           [
             item.name,
             item.category,
+            item.province,
             item.district,
             item.address,
             ...item.specializedServices,
@@ -98,6 +101,7 @@ export async function GET(request: NextRequest) {
       limit,
       totalPages,
       scrapedAt: meta.scrapedAt,
+      province,
     },
     data: paginated,
   });
