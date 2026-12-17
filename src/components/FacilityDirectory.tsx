@@ -1,11 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { CategorySummary, FacilityApiResponse } from "../types/facility";
+
+import type {
+  CategorySummary,
+  FacilityApiResponse,
+  HealthFacility,
+} from "../types/facility";
+
+import type { ProvinceSlug } from "../types/province";
+
+import { DEFAULT_PROVINCE, getProvinceConfig } from "../lib/provinces";
+
 import FacilityCard from "./FacilityCard";
 import FacilityModal from "./FacilityModal";
-import type { HealthFacility } from "../types/facility";
-
 interface CategoriesResponse {
   categories: CategorySummary[];
   districts: string[];
@@ -14,7 +22,14 @@ interface CategoriesResponse {
 
 const PAGE_SIZE = 24;
 
-export default function FacilityDirectory() {
+interface FacilityDirectoryProps {
+  province?: ProvinceSlug;
+}
+
+export default function FacilityDirectory({
+  province = DEFAULT_PROVINCE,
+}: FacilityDirectoryProps) {
+  const provinceLabel = getProvinceConfig(province).name;
   const [query, setQuery] = useState("");
   const [district, setDistrict] = useState("");
   const [category, setCategory] = useState("");
@@ -33,6 +48,7 @@ export default function FacilityDirectory() {
     useState<HealthFacility | null>(null);
 
   // Kategoriler ve ilçeler
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -40,7 +56,11 @@ export default function FacilityDirectory() {
       setFilterError(false);
 
       try {
-        const response = await fetch("/api/kategoriler", {
+        const params = new URLSearchParams({
+          il: province,
+        });
+
+        const response = await fetch(`/api/kategoriler?${params.toString()}`, {
           signal: controller.signal,
           cache: "no-store",
         });
@@ -66,12 +86,13 @@ export default function FacilityDirectory() {
       }
     }
 
-    loadFilters();
+    void loadFilters();
 
     return () => controller.abort();
-  }, [retry]);
+  }, [province, retry]);
 
   // Sağlık tesisleri
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -80,7 +101,9 @@ export default function FacilityDirectory() {
 
     const timeout = window.setTimeout(async () => {
       try {
-        const params = new URLSearchParams();
+        const params = new URLSearchParams({
+          il: province,
+        });
 
         if (query.trim()) {
           params.set("q", query.trim());
@@ -131,7 +154,7 @@ export default function FacilityDirectory() {
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [query, district, category, page, retry]);
+  }, [province, query, district, category, page, retry]);
 
   const hasFilters = Boolean(query || district || category);
 
@@ -155,8 +178,12 @@ export default function FacilityDirectory() {
     >
       <div className="directory-heading">
         <div>
-          <h2>Sağlık Tesisleri Rehberi</h2>
-          <p>Aradığınız sağlık kuruluşunu kolayca bulun.</p>
+          <h2>{provinceLabel} Sağlık Tesisleri Rehberi</h2>
+
+          <p>
+            {provinceLabel} genelinde aradığınız sağlık kuruluşunu kolayca
+            bulun.
+          </p>
         </div>
 
         {hasFilters && (
@@ -186,7 +213,11 @@ export default function FacilityDirectory() {
 
             <input
               type="search"
-              placeholder="Sağlık tesisi, ilçe veya adres ara..."
+              placeholder={
+                province === "adiyaman"
+                  ? "Tesis, ilçe, adres veya doktor ara..."
+                  : "Sağlık tesisi, ilçe veya adres ara..."
+              }
               aria-label="Sağlık tesisi ara"
               value={query}
               onChange={(event) => {
@@ -360,19 +391,19 @@ export default function FacilityDirectory() {
         </div>
       )}
 
-    {/* Tesis listesi */}
+      {/* Tesis listesi */}
 
-    {!loading && !error && result && (
-      <div className="facility-grid">
-        {result.data.map((facility) => (
-          <FacilityCard
-            key={facility.id}
-            facility={facility}
-            onDetails={setSelectedFacility}
-          />
-        ))}
-      </div>
-    )}
+      {!loading && !error && result && (
+        <div className="facility-grid">
+          {result.data.map((facility) => (
+            <FacilityCard
+              key={facility.id}
+              facility={facility}
+              onDetails={setSelectedFacility}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Sayfalama */}
       {!loading && !error && result && result.meta.totalPages > 1 && (
@@ -400,15 +431,15 @@ export default function FacilityDirectory() {
           </button>
         </div>
       )}
-  {/* Tesis detay penceresi */}
+      {/* Tesis detay penceresi */}
 
-  {selectedFacility && (
-    <FacilityModal
-      key={selectedFacility.id}
-      facility={selectedFacility}
-      onClose={() => setSelectedFacility(null)}
-    />
-  )}
+      {selectedFacility && (
+        <FacilityModal
+          key={selectedFacility.id}
+          facility={selectedFacility}
+          onClose={() => setSelectedFacility(null)}
+        />
+      )}
     </section>
   );
 }

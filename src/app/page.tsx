@@ -1,23 +1,28 @@
+"use client";
+
 import StatsOverview from "../components/StatsOverview";
 import FacilityDirectory from "../components/FacilityDirectory";
+import ProvinceSwitcher from "../components/ProvinceSwitcher";
+import { useProvince } from "../components/ProvinceContext";
 
 export default function HomePage() {
+  const { province, provinceConfig, plateCode } = useProvince();
+
   return (
     <main id="main-content" className="app-container" tabIndex={-1}>
+      <ProvinceSwitcher />
+
       <section className="hero">
         <div className="hero-content">
-          <span className="hero-badge">ANTİKOR SAĞLIK 06</span>
+          <span className="hero-badge">ANTİKOR SAĞLIK {plateCode}</span>
 
-          <h1>Ankara Sağlık Tesisleri</h1>
+          <h1>{provinceConfig.title}</h1>
 
-          <p>
-            Ankara genelindeki sağlık tesislerini keşfedin. Hastanelere, sağlık
-            merkezlerine ve iletişim bilgilerine tek noktadan ulaşın.
-          </p>
+          <p>{provinceConfig.description}</p>
 
           <a
             className="hero-source"
-            href="https://ankaraism.saglik.gov.tr/TR-80707/saglik-tesislerimiz.html"
+            href={provinceConfig.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -36,13 +41,14 @@ export default function HomePage() {
               <path d="M4 5v14a8 3 0 0 0 16 0V5" />
               <path d="M4 12a8 3 0 0 0 16 0" />
             </svg>
-            Kaynak: Ankara İl Sağlık Müdürlüğü
+            Kaynak: {provinceConfig.sourceName}
           </a>
         </div>
       </section>
 
-      <StatsOverview />
-      <FacilityDirectory />
+      <StatsOverview key={`stats-${province}`} province={province} />
+
+      <FacilityDirectory key={`directory-${province}`} province={province} />
     </main>
   );
 }

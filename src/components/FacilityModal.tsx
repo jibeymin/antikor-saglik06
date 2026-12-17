@@ -2,6 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { HealthFacility } from "../types/facility";
+import { Stethoscope } from "lucide-react";
+
+import FacilityImagePlaceholder from "./FacilityImagePlaceholder";
+
+import {
+  getFacilityProvince,
+  getFacilityLocationLabel,
+  getFamilyDoctors,
+  getOtherServices,
+} from "../lib/facilityPresentation";
 
 interface FacilityModalProps {
   facility: HealthFacility;
@@ -60,6 +70,13 @@ export default function FacilityModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [failedImages, setFailedImages] = useState<string[]>([]);
+  const provinceConfig = getFacilityProvince(facility);
+
+  const locationLabel = getFacilityLocationLabel(facility);
+
+  const familyDoctors = getFamilyDoctors(facility);
+
+  const otherServices = getOtherServices(facility);
 
   const images = Array.from(
     new Set(
@@ -171,8 +188,7 @@ export default function FacilityModal({
             <h2 id="facility-modal-title">{facility.name}</h2>
 
             <p>
-              {facility.category}
-              {facility.district ? ` · ${facility.district}, Ankara` : ""}
+              {facility.category} · {locationLabel}
             </p>
           </div>
 
@@ -227,7 +243,10 @@ export default function FacilityModal({
                     <path d="M12 6v6M9 9h6M9 21v-5h6v5" />
                   </svg>
 
-                  <span>Görsel bulunmuyor</span>
+                  <FacilityImagePlaceholder
+                    facility={facility}
+                    variant="modal"
+                  />
                 </div>
               )}
 
@@ -295,7 +314,16 @@ export default function FacilityModal({
 
             <div className="modal-info-grid">
               <div className="modal-info-card">
+                <span>İl / Plaka Kodu</span>
+
+                <strong>
+                  {provinceConfig.name} · {provinceConfig.plateCode}
+                </strong>
+              </div>
+
+              <div className="modal-info-card">
                 <span>İlçe</span>
+
                 <strong>{facility.district || "Belirtilmemiş"}</strong>
               </div>
 
@@ -355,17 +383,62 @@ export default function FacilityModal({
                   {facility.address || "Adres bilgisi bulunmuyor"}
                 </strong>
               </div>
+              {facility.rawNotes?.trim() && (
+                <div className="modal-info-card modal-info-wide">
+                  <span>Ek Tesis Bilgileri</span>
+
+                  <strong className="modal-raw-notes">
+                    {facility.rawNotes}
+                  </strong>
+                </div>
+              )}
             </div>
           </section>
 
           {/* Özellikli hizmetler */}
 
-          {facility.specializedServices.length > 0 && (
+          {/* Bağlı aile hekimleri */}
+
+          {familyDoctors.length > 0 && (
+            <section className="modal-section">
+              <div className="modal-section-heading">
+                <h3>Bağlı Aile Hekimleri</h3>
+
+                <span className="modal-section-count">
+                  {familyDoctors.length} hekim
+                </span>
+              </div>
+
+              <div className="modal-doctor-grid">
+                {familyDoctors.map((doctor) => (
+                  <article className="modal-doctor-card" key={doctor}>
+                    <div className="modal-doctor-icon">
+                      <Stethoscope
+                        size={22}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <div className="modal-doctor-information">
+                      <strong>{doctor}</strong>
+
+                      <span>Aile Hekimi</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Diğer özellikli hizmetler */}
+
+          {otherServices.length > 0 && (
             <section className="modal-section">
               <h3>Özellikli Hizmetler</h3>
 
               <div className="modal-service-list">
-                {facility.specializedServices.map((service, index) => (
+                {otherServices.map((service, index) => (
                   <span
                     className="modal-service-chip"
                     key={`${service}-${index}`}
@@ -376,7 +449,6 @@ export default function FacilityModal({
               </div>
             </section>
           )}
-
           {/* Bağlı hastaneler */}
 
           {facility.subHospitals.length > 0 && (
@@ -495,7 +567,7 @@ export default function FacilityModal({
         {/* Modal alt alanı */}
 
         <footer className="facility-modal-footer">
-          <span>Kaynak: Ankara İl Sağlık Müdürlüğü</span>
+          <span>Kaynak: {provinceConfig.sourceName}</span>
 
           {sourceUrl && (
             <a

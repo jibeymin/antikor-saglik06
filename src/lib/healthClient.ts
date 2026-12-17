@@ -1,13 +1,23 @@
 import type { ScrapeMeta } from "../types/facility";
+import type { ProvinceSlug } from "../types/province";
+import { DEFAULT_PROVINCE } from "./provinces";
 
-let pendingRequest: Promise<ScrapeMeta> | null = null;
+const pendingRequests = new Map<ProvinceSlug, Promise<ScrapeMeta>>();
 
-export function getHealthMeta(): Promise<ScrapeMeta> {
-  if (pendingRequest) {
-    return pendingRequest;
+export function getHealthMeta(
+  province: ProvinceSlug = DEFAULT_PROVINCE,
+): Promise<ScrapeMeta> {
+  const existingRequest = pendingRequests.get(province);
+
+  if (existingRequest) {
+    return existingRequest;
   }
 
-  pendingRequest = fetch("/api/health", {
+  const params = new URLSearchParams({
+    il: province,
+  });
+
+  const request = fetch(`/api/health?${params.toString()}`, {
     cache: "no-store",
   })
     .then(async (response) => {
@@ -36,8 +46,10 @@ export function getHealthMeta(): Promise<ScrapeMeta> {
       return data;
     })
     .finally(() => {
-      pendingRequest = null;
+      pendingRequests.delete(province);
     });
 
-  return pendingRequest;
+  pendingRequests.set(province, request);
+
+  return request;
 }

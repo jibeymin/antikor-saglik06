@@ -2,6 +2,14 @@
 
 import { useState } from "react";
 import type { HealthFacility } from "../types/facility";
+import { Stethoscope } from "lucide-react";
+
+import FacilityImagePlaceholder from "./FacilityImagePlaceholder";
+
+import {
+  getFacilityLocationLabel,
+  getFamilyDoctors,
+} from "../lib/facilityPresentation";
 
 interface FacilityCardProps {
   facility: HealthFacility & {
@@ -72,6 +80,9 @@ export default function FacilityCard({
   onDetails,
 }: FacilityCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
+  const locationLabel = getFacilityLocationLabel(facility);
+
+  const familyDoctors = getFamilyDoctors(facility);
 
   const imageUrl =
     safeUrl(facility.thumbnailUrl) ||
@@ -117,10 +128,7 @@ export default function FacilityCard({
             onError={() => setFailedImage(imageUrl)}
           />
         ) : (
-          <div className="facility-image-placeholder">
-            <CardIcon name="hospital" size={48} />
-            <span>Görsel bulunmuyor</span>
-          </div>
+          <FacilityImagePlaceholder facility={facility} variant="card" />
         )}
 
         <span className="facility-category-badge">{facility.category}</span>
@@ -158,11 +166,7 @@ export default function FacilityCard({
           <div className="facility-info-row">
             <CardIcon name="location" />
 
-            <span>
-              {facility.district
-                ? `${facility.district}, Ankara`
-                : "İlçe bilgisi bulunmuyor"}
-            </span>
+            <span>{locationLabel}</span>
           </div>
 
           {facility.address && (
@@ -181,11 +185,27 @@ export default function FacilityCard({
               </div>
             )}
 
-          <div className="facility-info-row">
-            <CardIcon name="phone" />
+          {familyDoctors.length > 0 && (
+            <div className="facility-doctor-summary">
+              <div className="facility-doctor-summary-icon">
+                <Stethoscope
+                  size={18}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </div>
 
-            <span>{phone || "Telefon bilgisi bulunmuyor"}</span>
-          </div>
+              <div className="facility-doctor-summary-content">
+                <strong>
+                  {familyDoctors.length.toLocaleString("tr-TR")} Aile Hekimi
+                </strong>
+
+                <span>
+                  Hekim bilgileri tesis detaylarında
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Kart işlemleri */}

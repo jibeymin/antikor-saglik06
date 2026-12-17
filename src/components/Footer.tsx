@@ -2,14 +2,40 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+
 import BrandLogo from "./BrandLogo";
+
 import type { ScrapeMeta } from "../types/facility";
+import type { ProvinceSlug } from "../types/province";
+
 import { getHealthMeta } from "../lib/healthClient";
 
-const SOURCE_URL =
-  "https://ankaraism.saglik.gov.tr/TR-80707/saglik-tesislerimiz.html";
+import { getProvinceConfig, getProvinceHref } from "../lib/provinces";
+
+import { useProvince } from "./ProvinceContext";
 
 export default function Footer() {
+  const { province } = useProvince();
+
+  return <ProvinceFooter key={province} province={province} />;
+}
+
+function ProvinceFooter({ province }: { province: ProvinceSlug }) {
+  const config = getProvinceConfig(province);
+
+  const provinceLabel = config.name;
+  const plateCode = config.plateCode;
+  const sourceUrl = config.sourceUrl;
+  const sourceName = config.sourceName;
+
+  const homeHref = getProvinceHref(province);
+
+  const apiQuery = province === "ankara" ? "" : `?il=${province}`;
+
+  const datasetHref =
+    province === "ankara"
+      ? "/data/tesisler.json"
+      : `/data/${province}/tesisler.json`;
   const [meta, setMeta] = useState<ScrapeMeta | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -18,7 +44,7 @@ export default function Footer() {
 
     async function loadMeta() {
       try {
-        const data = await getHealthMeta();
+        const data = await getHealthMeta(province);
 
         if (!cancelled) {
           setMeta(data);
@@ -39,7 +65,7 @@ export default function Footer() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [province]);
 
   const lastUpdate = meta?.scrapedAt ? new Date(meta.scrapedAt) : null;
 
@@ -59,19 +85,19 @@ export default function Footer() {
           {/* Marka bilgileri */}
 
           <div className="footer-brand-section">
-            <Link href="/" className="footer-brand">
+            <Link href={homeHref} className="footer-brand">
               <BrandLogo />
 
               <div>
-                <strong>Antikor Sağlık 06</strong>
+                <strong>Antikor Sağlık {plateCode}</strong>
 
-                <span>Ankara Sağlık Tesisleri Rehberi</span>
+                <span>{provinceLabel} Sağlık Tesisleri Rehberi</span>
               </div>
             </Link>
 
             <p className="footer-description">
-              Ankara genelindeki hastanelere, sağlık merkezlerine ve sağlık
-              kuruluşlarının iletişim bilgilerine tek noktadan ulaşmanızı
+              {provinceLabel} genelindeki hastanelere, sağlık merkezlerine ve
+              sağlık kuruluşlarının iletişim bilgilerine tek noktadan ulaşmanızı
               sağlayan dijital sağlık rehberi.
             </p>
           </div>
@@ -81,11 +107,11 @@ export default function Footer() {
           <nav className="footer-links" aria-label="Alt menü">
             <h3>Hızlı Bağlantılar</h3>
 
-            <Link href="/">Ana Sayfa</Link>
+            <Link href={homeHref}>Ana Sayfa</Link>
 
-            <Link href="/#tesisler">Sağlık Tesisleri</Link>
+            <Link href={`${homeHref}#tesisler`}>Sağlık Tesisleri</Link>
 
-            <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
               Resmî Veri Kaynağı ↗
             </a>
           </nav>
@@ -95,27 +121,35 @@ export default function Footer() {
           <nav className="footer-links" aria-label="Geliştirici bağlantıları">
             <h3>Geliştiriciler</h3>
 
-            <a href="/api/tesisler" target="_blank" rel="noopener noreferrer">
+            <a
+              href={`/api/tesisler${apiQuery}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Sağlık Tesisleri API ↗
             </a>
 
             <a
-              href="/api/kategoriler"
+              href={`/api/kategoriler${apiQuery}`}
               target="_blank"
               rel="noopener noreferrer"
             >
               Kategoriler API ↗
             </a>
 
-            <a href="/api/health" target="_blank" rel="noopener noreferrer">
-              Sistem Durumu ↗
-            </a>
-
             <a
-              href="/data/tesisler.json"
+              href={`/api/health${apiQuery}`}
               target="_blank"
               rel="noopener noreferrer"
             >
+              Sistem Durumu ↗
+            </a>
+
+            <a href="/api/iller" target="_blank" rel="noopener noreferrer">
+              Desteklenen İller API ↗
+            </a>
+
+            <a href={datasetHref} target="_blank" rel="noopener noreferrer">
               JSON Veri Seti ↗
             </a>
           </nav>
@@ -146,8 +180,8 @@ export default function Footer() {
                 <span>Resmî veri kaynağı</span>
               </div>
 
-              <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
-                Ankara İl Sağlık Müdürlüğü
+              <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
+                {sourceName}
               </a>
 
               <div className="footer-data-divider" />
@@ -189,9 +223,13 @@ export default function Footer() {
         {/* Alt bilgi */}
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Antikor Sağlık 06</span>
+          <span>
+            © {new Date().getFullYear()} Antikor Sağlık {plateCode}
+          </span>
 
-          <span>Antikor Projeleri · Ankara, Türkiye</span>
+          <span>
+            Antikor Projeleri · {provinceLabel}, Türkiye
+          </span>
         </div>
       </div>
     </footer>

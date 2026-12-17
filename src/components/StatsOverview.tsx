@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import type { ScrapeMeta } from "../types/facility";
+import type { ProvinceSlug } from "../types/province";
 import { getHealthMeta } from "../lib/healthClient";
+import { DEFAULT_PROVINCE, getProvinceConfig } from "../lib/provinces";
 
 type StatIcon = "hospital" | "layers" | "image" | "location";
 
@@ -52,7 +54,14 @@ function StatisticIcon({ type }: { type: StatIcon }) {
   );
 }
 
-export default function StatsOverview() {
+interface StatsOverviewProps {
+  province?: ProvinceSlug;
+}
+
+export default function StatsOverview({
+  province = DEFAULT_PROVINCE,
+}: StatsOverviewProps) {
+  const provinceLabel = getProvinceConfig(province).name;
   const [meta, setMeta] = useState<ScrapeMeta | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -64,9 +73,10 @@ export default function StatsOverview() {
     async function loadStatistics() {
       setLoading(true);
       setError(false);
+      setMeta(null);
 
       try {
-        const data = await getHealthMeta();
+        const data = await getHealthMeta(province);
 
         if (!cancelled) {
           setMeta(data);
@@ -87,7 +97,7 @@ export default function StatsOverview() {
     return () => {
       cancelled = true;
     };
-  }, [retry]);
+  }, [province, retry]);
 
   const statistics: {
     title: string;
@@ -121,7 +131,8 @@ export default function StatsOverview() {
     },
   ];
 
-  const lastUpdate = meta?.scrapedAt ? new Date(meta.scrapedAt) : null;
+  const lastUpdate =
+    !loading && !error && meta?.scrapedAt ? new Date(meta.scrapedAt) : null;
 
   return (
     <section
@@ -132,7 +143,7 @@ export default function StatsOverview() {
       <div className="stats-heading">
         <div>
           <h2>Genel Bakış</h2>
-          <p>Ankara sağlık tesisleri veri özeti</p>
+          <p>{provinceLabel} sağlık tesisleri veri özeti</p>
         </div>
 
         {lastUpdate && !Number.isNaN(lastUpdate.getTime()) && (
