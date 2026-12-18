@@ -2,11 +2,11 @@
   "province": "Adıyaman",
   "provinceCode": "02",
   "source": "https://adiyamanism.saglik.gov.tr/TR-55740/saglik-tesislerimiz.html",
-  "scrapedAt": "2026-12-17T07:00:08.893Z",
+  "scrapedAt": "2026-12-18T06:17:28.483Z",
   "totalFacilities": 122,
   "totalCategories": 10,
   "withImagesCount": 0,
-  "withLocationCount": 16,
+  "withLocationCount": 17,
   "districts": [
     "Besni",
     "Çelikhan",
