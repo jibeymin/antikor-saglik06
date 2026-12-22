@@ -500,7 +500,7 @@ export default function FacilityModal({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Google Haritalar'da aç ↗
+                Google Haritalar&apos;da aç ↗
               </a>
             )}
           </section>

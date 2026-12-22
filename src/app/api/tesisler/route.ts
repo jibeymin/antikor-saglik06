@@ -20,8 +20,12 @@ export async function GET(request: NextRequest) {
   const userLat = sp.get("lat") ? Number(sp.get("lat")) : null;
   const userLng = sp.get("lng") ? Number(sp.get("lng")) : null;
 
-  const page = Math.max(1, Number(sp.get("sayfa") || sp.get("page") || 1));
-  const limit = Math.min(250, Math.max(1, Number(sp.get("limit") || 50)));
+  const rawPage = Number(sp.get("sayfa") || sp.get("page") || 1);
+  const rawLimit = Number(sp.get("limit") || 50);
+  const page = Number.isFinite(rawPage) ? Math.max(1, Math.trunc(rawPage)) : 1;
+  const limit = Number.isFinite(rawLimit)
+    ? Math.min(250, Math.max(1, Math.trunc(rawLimit)))
+    : 50;
 
   const all = getAllFacilities(province);
   const meta = getScrapeMeta(province);
@@ -40,7 +44,13 @@ export async function GET(request: NextRequest) {
           return false;
       }
 
-      if (hasLocation && (!item.location.lat || !item.location.lng))
+      if (
+        hasLocation &&
+        (typeof item.location?.lat !== "number" ||
+          typeof item.location?.lng !== "number" ||
+          !Number.isFinite(item.location.lat) ||
+          !Number.isFinite(item.location.lng))
+      )
         return false;
       if (hasImage && item.images.length === 0) return false;
 

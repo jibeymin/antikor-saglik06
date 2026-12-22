@@ -216,7 +216,7 @@ function ProvinceFooter({ province }: { province: ProvinceSlug }) {
             Bu platform bilgilendirme amaçlı bağımsız bir sağlık tesisleri
             rehberidir. Resmî bir kamu kurumu sitesi değildir. Bilgilerin
             güncelliğini ilgili sağlık kuruluşundan doğrulayınız. Acil
-            durumlarda <a href="tel:112">112 Acil Çağrı Merkezi'ni</a> arayınız.
+            durumlarda <a href="tel:112">112 Acil Çağrı Merkezi&apos;ni</a> arayınız.
           </p>
         </div>
 
