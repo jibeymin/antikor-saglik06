@@ -1,9 +1,9 @@
 {
   "source": "https://ankaraism.saglik.gov.tr/TR-80707/saglik-tesislerimiz.html",
-  "scrapedAt": "2026-12-21T06:49:43.945Z",
+  "scrapedAt": "2026-12-23T14:35:09.409Z",
   "totalFacilities": 171,
   "totalCategories": 13,
-  "withImagesCount": 58,
+  "withImagesCount": 57,
   "withLocationCount": 28,
   "districts": [
     "Akyurt",
