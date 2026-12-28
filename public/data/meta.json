@@ -1,10 +1,10 @@
 {
   "source": "https://ankaraism.saglik.gov.tr/TR-80707/saglik-tesislerimiz.html",
-  "scrapedAt": "2026-12-27T06:52:34.236Z",
+  "scrapedAt": "2026-12-28T07:44:56.244Z",
   "totalFacilities": 171,
   "totalCategories": 13,
   "withImagesCount": 57,
-  "withLocationCount": 28,
+  "withLocationCount": 29,
   "districts": [
     "Akyurt",
     "Altındağ",
